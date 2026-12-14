@@ -235,7 +235,7 @@ const SIGDEF=[['sigA','El Agente Medioambiental (Vº Bº)','nAgente'],['sigB','E
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 
 /* ================= ALMACENAMIENTO ================= */
-const APP_VER='V.1.10';
+const APP_VER='V.1.11';
 const KEY='inventarioAutobombas_v1'; // no cambiar: aquí están los inventarios guardados
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
 const store=a=>{try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){alert('No se pudo guardar (memoria llena). Borra inventarios antiguos.');return false}};
