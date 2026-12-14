@@ -551,11 +551,12 @@ function wrap(x,text,max){const out=[];
 /* ================= VISTA PREVIA / IMPRIMIR / COMPARTIR ================= */
 let lastCanvas=null;
 async function renderPreview(){lastCanvas=await renderDoc(cur);const u=lastCanvas.toDataURL('image/png');$('#pv').src=u;$('#printImg').src=u}
-// Nombre del PDF: Inventario_<indicativo>_<fecha del inventario AAMMDD>_<hhmm de la última firma o de ahora>
-const fileName=()=>{const d=cur.data,n=new Date(),h=d.sigT?new Date(d.sigT):n;
+// Nombre del PDF: inventario_<indicativo>_<fecha del inventario AAAAMMDD>, p. ej. inventario_C-2.9_20261214
+// (la barra «/» no puede ir en un nombre de archivo, por eso la fecha va seguida: año, mes, día)
+const fileName=()=>{const d=cur.data,n=new Date();
   const fi=d.fecha?d.fecha.split('-'):[n.getFullYear(),pad(n.getMonth()+1),pad(n.getDate())];
   const limpio=(v,def)=>String(v||def).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,40)||def;
-  return `Inventario_${limpio(d.indicativo,'Sin indicativo')}_${String(fi[0]).slice(-2)}${fi[1]}${fi[2]}_${pad(h.getHours())}${pad(h.getMinutes())}`};
+  return `inventario_${limpio(d.indicativo,'sin indicativo')}_${fi[0]}${fi[1]}${fi[2]}`};
 $('#bPrint').onclick=async()=>{if(!lastCanvas)await renderPreview();setTimeout(()=>window.print(),100)};
 const openM=id=>$(id).classList.add('on'),closeM=id=>$(id).classList.remove('on');
 $('#bShare').onclick=()=>openM('#mShare');
